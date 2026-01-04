@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1 id="date"></h1>
+    <h1 id="greet"></h1>
+    <h1 id="lucky"></h1>
+    <h1 id="updated"></h1>
+
+    <script>
+      const now = new Date();
+
+      document.getElementById("date").innerHTML =
+        "Current Date and Time: " + now;
+
+      if (now.getHours < 12) {
+        document.getElementById("greet").innerHTML = "Good Morning!";
+      } else if (now.getHours() < 18) {
+        document.getElementById("greet").innerHTML = "Good Afternoon!";
+      } else {
+        document.getElementById("greet").innerHTML = "Good Evening!";
+      }
+
+      const number = Math.random() * 10;
+      document.getElementById("lucky").innerHTML =
+        "Your lucky number is: " + Math.floor(number);
+
+      document.getElementById("updated").innerHTML =
+        "Last Updated: " + document.lastModified;
+    </script>
+  </body>
+</html>

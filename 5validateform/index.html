@@ -1,0 +1,121 @@
+<html>
+  <head>
+    <title>Dynamic Web Content Page</title>
+
+    <script>
+      function validate() {
+        var rn = document.getElementById("roll");
+
+        if (rn.value == "") {
+          alert("Roll Number cannot be empty");
+          return false;
+        }
+
+        if (rn.value.search(/[0-9]{4}-[0-9]{2}-[0-9]{3}-[0-9]{3}$/) != 0) {
+          alert("Invalid Roll Number Format");
+          return false;
+        }
+
+        var sn = document.getElementById("sname");
+        if (sn.value == "" || sn.value.search(/[A-Z a-z]*$/) != 0) {
+          alert("Invalid Student Name");
+          return false;
+        }
+
+        var pass = document.getElementById("pwd");
+        var cpass = document.getElementById("cpwd");
+
+        if (
+          pass.value == "" ||
+          cpass.value == "" ||
+          pass.value != cpass.value
+        ) {
+          alert("Passwords do not match");
+          pass.focus();
+          return false;
+        }
+
+        var pho = document.getElementById("ph");
+        if (pho.value.search(/[0-9]{10}$/) != 0) {
+          alert("Invalid Phone Number");
+          return false;
+        }
+
+        var em = document.getElementById("email");
+        if (em.value.search(/[A-Z a-z 0-9._]*@[A-Z a-z]*\.[A-Z a-z]*$/) == 0) {
+          return true;
+        } else {
+          alert("Invalid Email Address");
+          return false;
+        }
+      }
+    </script>
+  </head>
+
+  <body bgcolor="#F0F8FF">
+    <center>
+      <h1 style="color: darkblue">Student Registration Form</h1>
+
+      <form method="get" action="" onsubmit="return validate();">
+        <table border="1" cellspacing="0" cellpadding="6" bgcolor="#FFFACD">
+          <tr>
+            <td><b>Roll Number</b></td>
+            <td>
+              <input type="text" id="roll" name="roll" />
+            </td>
+          </tr>
+
+          <tr>
+            <td><b>Full Name</b></td>
+            <td>
+              <input type="text" id="sname" name="sname" />
+            </td>
+          </tr>
+
+          <tr>
+            <td><b>Password</b></td>
+            <td>
+              <input type="password" id="pwd" name="pwd" />
+            </td>
+          </tr>
+
+          <tr>
+            <td><b>Confirm Password</b></td>
+            <td>
+              <input type="password" id="cpwd" name="cpwd" />
+            </td>
+          </tr>
+
+          <tr>
+            <td><b>Contact Number</b></td>
+            <td>
+              <input type="text" id="ph" name="ph" />
+            </td>
+          </tr>
+
+          <tr>
+            <td><b>Email Address</b></td>
+            <td>
+              <input type="text" id="email" name="email" />
+            </td>
+          </tr>
+
+          <tr>
+            <td><b>Residential Address</b></td>
+            <td>
+              <textarea id="addr" name="addr" rows="3" cols="25"></textarea>
+            </td>
+          </tr>
+
+          <tr>
+            <td></td>
+            <td>
+              <input type="submit" id="sb" name="sb" value="Register" />
+              <input type="reset" id="rb" name="rb" value="Clear" />
+            </td>
+          </tr>
+        </table>
+      </form>
+    </center>
+  </body>
+</html>

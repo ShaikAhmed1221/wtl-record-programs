@@ -1,0 +1,33 @@
+body {
+  background-color: rgb(212, 121, 240);
+}
+
+h3 {
+  color: rgb(203, 250, 93);
+}
+
+div {
+  border-style: solid;
+}
+
+p {
+  color: rgba(21, 255, 0, 0.878);
+  font-family: courier;
+  font-size: 18;
+}
+
+img {
+  float: left;
+}
+
+.divleft {
+  float: left;
+  width: 10%;
+  padding: 5px;
+}
+
+.divright {
+  float: right;
+  width: 88%;
+  padding: 5px;
+}
